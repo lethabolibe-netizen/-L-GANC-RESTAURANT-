@@ -114,8 +114,16 @@
     .visit .button { flex: 0 0 auto; }
 
     .footer { padding: 30px 0; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
-    .footer-links { display: flex; gap: 20px; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: start; gap: 28px; color: var(--muted); font-size: 11px; }
+    .footer-brand-block, .footer-credit-block { display: grid; justify-items: start; gap: 12px; }
+    .footer-brand-block .brand { color: var(--ink); }
+    .footer-contact { display: grid; justify-items: start; gap: 9px; }
+    .footer-contact strong { color: var(--ink); font-size: 10px; letter-spacing: .09em; }
+    .footer-contact a { color: var(--green); }
+    .footer-contact a:hover { color: var(--orange); }
+    .demo-contact-note { max-width: 250px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .footer-credit-block strong { color: var(--ink); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 10px; }
 
     .overlay { position: fixed; z-index: 30; inset: 0; display: none; background: rgba(19,27,21,.46); }
     .overlay.open { display: block; }
@@ -206,7 +214,7 @@
       .visit-inner { display: grid; }
       .visit-details { justify-content: flex-start; }
       .visit .button { justify-self: start; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-inner { grid-template-columns: 1fr; gap: 23px; }
       .footer-links { gap: 16px; }
     }
     @media (max-width: 370px) {
@@ -296,14 +304,30 @@
   </main>
 
   <footer class="footer wrap">
-    <div class="footer-inner"><a class="brand" href="#home"><span class="brand-mark">L.</span> L'GANC</a><span>Good food, gathered well. &nbsp;·&nbsp; © <span id="year"></span> L'GANC</span><div class="footer-links"><a href="#menu">Order online</a><a href="#story">Our story</a><a href="#visit">Visit us</a></div></div>
+    <div class="footer-inner">
+      <div class="footer-brand-block">
+        <a class="brand" href="#home"><span class="brand-mark">L.</span> L'GANC</a>
+        <span>Good food, gathered well. &nbsp;·&nbsp; © <span id="year"></span> L'GANC</span>
+      </div>
+      <div class="footer-contact" aria-label="Fictional demo contact details">
+        <strong>GET IN TOUCH · DEMO DETAILS</strong>
+        <a href="tel:+27000000000">Phone: +27 (00) 000 0000</a>
+        <a href="https://wa.me/27000000001" target="_blank" rel="noopener noreferrer">WhatsApp: +27 (00) 000 0001 ↗</a>
+        <a href="mailto:hello@example.com">Email: hello@example.com</a>
+        <span class="demo-contact-note">Fictional contact details for this demo only. They are not monitored.</span>
+      </div>
+      <div class="footer-credit-block">
+        <span>Website by <strong>Boitumelo Libe</strong></span>
+        <div class="footer-links"><a href="#menu">Order online</a><a href="#story">Our story</a><a href="#visit">Visit us</a></div>
+      </div>
+    </div>
   </footer>
 
   <div class="overlay" id="cart-overlay" aria-hidden="true">
     <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
       <div class="cart-head"><h2 id="cart-title">Your bag <span id="bag-count-label"></span></h2><button class="icon-button" id="close-cart" type="button" aria-label="Close bag">×</button></div>
       <div class="cart-items" id="cart-items"></div>
-      <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div><p class="cart-footnote">Pickup and delivery details come next. This is a demo, so no payment will be taken.</p><button class="button button-primary checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button></div>
+      <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><span id="cart-subtotal">R 0</span></div><p class="cart-footnote">Pickup and delivery details come next. This is a demo, so no payment will be taken.</p><button class="button button-primary checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button></div>
     </aside>
   </div>
 
@@ -329,15 +353,15 @@
 
   <script>
     const menuItems = [
-      { id: "roast-chicken", name: "Sunday roast chicken", description: "Herb-roasted chicken, crisp potatoes, lemony greens & pan jus.", price: 18, category: "mains", tag: "A house favorite", image: "photo-1532550907401-a500c9a57435" },
-      { id: "garden-pasta", name: "Garden green pasta", description: "Hand-cut ribbons, spring greens, parmesan & basil oil.", price: 16, category: "mains", tag: "Vegetarian", image: "photo-1473093295043-cdd812d0e601" },
-      { id: "market-salad", name: "The market salad", description: "Crisp leaves, ripe tomatoes, cucumber & shallot vinaigrette.", price: 13, category: "small-plates", tag: "Bright & fresh", image: "photo-1512621776951-a57141f2eefd" },
-      { id: "burrata-toast", name: "Burrata & sourdough", description: "Creamy burrata, slow-roasted tomatoes & toasted country bread.", price: 14, category: "small-plates", tag: "To share", image: "photo-1484723091739-30a097e8f929" },
-      { id: "olive-oil-cake", name: "Olive oil cake", description: "Soft citrus cake, seasonal berries & a spoon of crème fraîche.", price: 9, category: "sweet", tag: "Something sweet", image: "photo-1578985545062-69928b1d9587" },
-      { id: "lemonade", name: "House-made lemonade", description: "Fresh lemon, a little sweetness, and plenty of ice.", price: 5, category: "drinks", tag: "Made here", image: "photo-1513558161293-cdaf765edfd7" }
+      { id: "roast-chicken", name: "Sunday roast chicken", description: "Herb-roasted chicken, crisp potatoes, lemony greens & pan jus.", price: 315, category: "mains", tag: "A house favorite", image: "photo-1532550907401-a500c9a57435" },
+      { id: "garden-pasta", name: "Garden green pasta", description: "Hand-cut ribbons, spring greens, parmesan & basil oil.", price: 280, category: "mains", tag: "Vegetarian", image: "photo-1473093295043-cdd812d0e601" },
+      { id: "market-salad", name: "The market salad", description: "Crisp leaves, ripe tomatoes, cucumber & shallot vinaigrette.", price: 225, category: "small-plates", tag: "Bright & fresh", image: "photo-1512621776951-a57141f2eefd" },
+      { id: "burrata-toast", name: "Burrata & sourdough", description: "Creamy burrata, slow-roasted tomatoes & toasted country bread.", price: 245, category: "small-plates", tag: "To share", image: "photo-1484723091739-30a097e8f929" },
+      { id: "olive-oil-cake", name: "Olive oil cake", description: "Soft citrus cake, seasonal berries & a spoon of crème fraîche.", price: 160, category: "sweet", tag: "Something sweet", image: "photo-1578985545062-69928b1d9587" },
+      { id: "lemonade", name: "House-made lemonade", description: "Fresh lemon, a little sweetness, and plenty of ice.", price: 90, category: "drinks", tag: "Made here", image: "photo-1513558161293-cdaf765edfd7" }
     ];
     const cart = new Map();
-    const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const currency = new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 0 });
     const menuGrid = document.getElementById("menu-grid");
     const cartOverlay = document.getElementById("cart-overlay");
     const checkoutModal = document.getElementById("checkout-modal");
